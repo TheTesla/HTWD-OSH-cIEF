@@ -1,0 +1,17 @@
+component,quantity,description
+R1,1,Resistor 10kΩ
+C1,1,Capacitor 100nF
+C2,1,Capacitor 1µF
+U1,1,Operational Amplifier IC
+D1,1,Diode 1N4148
+Q1,1,N-channel MOSFET
+J1,1,Connector 2-pin
+J2,1,USB Connector
+L1,1,Inductor 10µH
+S1,1,SPST Switch
+LED1,1,LED Green
+LED2,1,LED Red
+P1,1,Power Supply Connector
+F1,1,Fuse 1A
+C3,1,Electrolytic Capacitor 10µF
+R2,1,Resistor 1kΩ

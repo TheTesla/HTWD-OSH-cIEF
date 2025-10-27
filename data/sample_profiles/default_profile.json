@@ -1,0 +1,28 @@
+{
+  "profile_name": "Default Profile",
+  "description": "This is the default profile for the Capillary Isoelectric Focusing Machine.",
+  "parameters": {
+    "pH_range": {
+      "min": 3.0,
+      "max": 10.0
+    },
+    "temperature": {
+      "min": 4,
+      "max": 25
+    },
+    "focusing_time": 120,
+    "voltage": 1500
+  },
+  "components": [
+    {
+      "name": "Capillary Tube",
+      "length": 50,
+      "diameter": 0.1
+    },
+    {
+      "name": "Buffer Solution",
+      "type": "Ampholyte",
+      "concentration": 0.5
+    }
+  ]
+}
