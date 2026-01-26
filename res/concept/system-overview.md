@@ -13,195 +13,38 @@ A cIEF instrument separates and focuses proteins or charged molecules along a pH
 - Capillary (separation medium)  
   - Purpose: Physical locus of separation containing buffer, ampholytes and sample.  
   - Function: Thin glass or polymer capillary (typical ID 20–100 µm).  
-  - Open-source aspects: Printable capillary holders, alignment jigs, documented sourcing.  
-  - Interfaces: Mechanical mounts, fluidic connections to reservoirs, optical / detection window.
 
 - Electrodes & buffer reservoirs  
   - Purpose: Create the electric field and hold inlet/outlet buffers.  
   - Function: Inert electrodes (e.g., platinum wire) immersed in reservoirs that contact capillary ends.  
-  - Open-source aspects: DIY electrode guides, 3D models for reservoirs.  
-  - Interfaces: Electrical connection to HV supply, mounting fixtures, fluidic contact.
 
 - High-voltage (HV) supply & safety  
   - Purpose: Provide a stable adjustable DC voltage (often up to kV) to form the pH gradient.  
   - Function: Regulated HV source with current limiting and emergency shutdown.  
-  - Open-source aspects: Reference designs for HV modules (note: high voltage is hazardous — follow strict safety standards).  
-  - Interfaces: HV outputs to electrodes, control input (analog or digital) for firmware.
 
 - Sample injection / fluidics  
   - Purpose: Introduce samples reproducibly into the capillary.  
   - Function: Manual micro‑syringe injection, electrokinetic injection, or controlled micro‑pumps.  
-  - Open-source aspects: 3D printed syringe holders, open pump modules.  
-  - Interfaces: Mechanical interfaces to capillary, control signals for automated pumps.
 
 - Temperature control  
   - Purpose: Stabilize separations (improve repeatability and resolution).  
   - Function: Peltier modules or chamber heating/cooling with PID control and temperature sensors.  
-  - Open-source aspects: PID firmware examples, printable mounts for thermoelectric elements.  
-  - Interfaces: Sensor & driver signals to controller/firmware, mechanical attachment to capillary holder.
 
 - Detection system (optical / electrochemical)  
   - Purpose: Measure focused analytes to produce chromatogram-like signals.  
   - Function: UV/Vis LED + photodiode, fluorescence (laser + PMT/APD), or electrochemical sensors.  
-  - Open-source aspects: LED/photodiode detector designs, camera-based detectors, documented optics mounts.  
-  - Interfaces: Mechanical alignment to capillary window, analog front-end to amplifier/ADC.
 
 - Analog front-end & data acquisition  
   - Purpose: Amplify, filter and digitize detector signals.  
   - Function: Transimpedance amplifiers, filters, and ADCs (16–24 bit where required).  
-  - Open-source aspects: Reference PCB designs for TIA and ADC front-ends.  
-  - Interfaces: Detector → amplifier → MCU/PC; synchronization with HV and injection status.
 
 - Control firmware & user software  
   - Purpose: Coordinate HV, pumps, temperature control, injection timing and data logging/analysis.  
   - Function: Embedded firmware (MCU) for real‑time control and a desktop/web GUI or CLI for experiment setup and data processing.  
-  - Open-source aspects: Python GUI (Qt), web interfaces, example firmware (PlatformIO/Arduino/STM32).  
-  - Interfaces: Serial/USB/Ethernet between host and controller; APIs for acquisition and analysis.
-
-- Enclosure, mounts & safety features  
-  - Purpose: Mechanical support, user protection, electrical isolation and emergency stop.  
-  - Function: 3D‑printed or machined chassis, interlocks, HV shielding and grounding.  
-  - Open-source aspects: CAD (STEP/FreeCAD) files, assembly guides, safety checklists.  
-  - Interfaces: Physical mounting points; safety inputs to controller.
-
-- Documentation, BOM & licensing  
-  - Purpose: Enable reproducibility, safe reproduction and community collaboration.  
-  - Function: Full BOM, schematics, PCB layouts, CAD, assembly and safety manuals, test procedures.  
-  - Open-source aspects: Clear licenses (CERN‑OHL/TAPR for hardware, MIT/BSD for software, CC for docs).  
-  - Interfaces: Version control, issue trackers, test artifacts.
-
-## System interactions (summary)
-1. User configures run parameters in GUI → parameters sent to controller.  
-2. Controller arms system, regulates temperature, and triggers injection.  
-3. HV is applied to electrodes while controller monitors current and safety interlocks.  
-4. Detector continuously measures signal; analog front-end conditions signal and ADC forwards data to host.  
-5. Host software visualizes, stores and analyzes data; safety FSM will remove HV on fault.
-
-## Open-source and safety notes
-- Open documentation, modular designs and permissive licensing accelerate reuse.  
-- High voltage, glass capillaries and chemicals are hazardous — include explicit safety documentation, interlocks, isolation, and local legal compliance.  
-- Recommend modular HV subsystem with clear warnings and hardware-level cutoffs.
-
-## Short summary
-A cIEF instrument integrates fluidics (capillary, reservoirs, injection), HV generation and safety, temperature control, detection and data acquisition, plus control firmware and user software. For open-source projects, provide full mechanical/electrical documentation, tested reference designs, and comprehensive safety guidance.
 
 
--------------
-
-// ...existing code...
-
-## Hardware hierarchy (tree, hardware-focused)
-
-- Hardware
-    - Mechanical & Fluidic
-        - Capillary assembly
-            - Capillary tube (glass/polymer)
-            - Capillary holder / alignment jig
-            - Detection window / optical access
-            - Mounting brackets & seals
-        - Reservoirs & electrodes
-            - Anode / cathode reservoirs
-            - Electrodes (e.g., Pt wire) and electrode holders
-            - Fluidic connectors, tubing, valves
-        - Sample injection
-            - Manual syringe holder
-            - Electrokinetic injector / micro‑pump module
-            - Injection alignment and fixtures
-    - Electrical & Power
-        - High‑voltage (HV) subsystem
-            - HV supply module (regulated, current‑limited)
-            - HV control interface (DAC / digital control)
-            - HV safety hardware (cutoffs, relays, opto‑isolation)
-        - Low‑voltage power distribution (3.3V, 5V, 12V)
-        - Grounding, shielding, EMC layout
-    - Temperature control
-        - Peltier modules or heater elements
-        - Heat spreader / heat sink, thermal insulation
-        - Temperature sensors (NTC/RTD/thermistor)
-        - PID driver / control electronics
-    - Detection & Analog front‑end
-        - Optical detection
-            - Light source (LED/laser), optics and mounts
-            - Photodiode / PMT / camera sensor
-        - Optional electrochemical detector
-        - Transimpedance amplifier (TIA), filters, ADC
-        - Signal conditioning, synchronization & trigger lines
-    - Control electronics (embedded & interfaces)
-        - MCU / SoC (real‑time control)
-        - Motor / pump drivers, valve drivers
-        - Isolated comms: USB/Serial, Ethernet, Wi‑Fi
-        - Safety controller / watchdog and interlocks
-    - Enclosure, mounts & safety
-        - Chassis / frame, component mounting panels
-        - HV shielding, interlock switches, emergency stop
-        - Insulation, labels, access panels and connectors
-    - Test & service interfaces
-        - Test points, measurement connectors, calibration ports
-        - Serviceable mounts for capillaries and detectors
-    - Documentation & hardware artefacts
-        - Schematics, PCB layouts, BOMs
-        - CAD files (STEP/FreeCAD), assembly guides, safety docs
-
-// ...existing code...
-```// filepath: c:\Users\efame275\HTWD-OSH-cIEF\res\concept\system-overview.md
-// ...existing code...
-
-## Hardware hierarchy (tree, hardware-focused)
-
-- Hardware
-    - Mechanical & Fluidic
-        - Capillary assembly
-            - Capillary tube (glass/polymer)
-            - Capillary holder / alignment jig
-            - Detection window / optical access
-            - Mounting brackets & seals
-        - Reservoirs & electrodes
-            - Anode / cathode reservoirs
-            - Electrodes (e.g., Pt wire) and electrode holders
-            - Fluidic connectors, tubing, valves
-        - Sample injection
-            - Manual syringe holder
-            - Electrokinetic injector / micro‑pump module
-            - Injection alignment and fixtures
-    - Electrical & Power
-        - High‑voltage (HV) subsystem
-            - HV supply module (regulated, current‑limited)
-            - HV control interface (DAC / digital control)
-            - HV safety hardware (cutoffs, relays, opto‑isolation)
-        - Low‑voltage power distribution (3.3V, 5V, 12V)
-        - Grounding, shielding, EMC layout
-    - Temperature control
-        - Peltier modules or heater elements
-        - Heat spreader / heat sink, thermal insulation
-        - Temperature sensors (NTC/RTD/thermistor)
-        - PID driver / control electronics
-    - Detection & Analog front‑end
-        - Optical detection
-            - Light source (LED/laser), optics and mounts
-            - Photodiode / PMT / camera sensor
-        - Optional electrochemical detector
-        - Transimpedance amplifier (TIA), filters, ADC
-        - Signal conditioning, synchronization & trigger lines
-    - Control electronics (embedded & interfaces)
-        - MCU / SoC (real‑time control)
-        - Motor / pump drivers, valve drivers
-        - Isolated comms: USB/Serial, Ethernet, Wi‑Fi
-        - Safety controller / watchdog and interlocks
-    - Enclosure, mounts & safety
-        - Chassis / frame, component mounting panels
-        - HV shielding, interlock switches, emergency stop
-        - Insulation, labels, access panels and connectors
-    - Test & service interfaces
-        - Test points, measurement connectors, calibration ports
-        - Serviceable mounts for capillaries and detectors
-    - Documentation & hardware artefacts
-        - Schematics, PCB layouts, BOMs
-        - CAD files (STEP/FreeCAD), assembly guides, safety docs
-
-// ...existing code...
 
 
-------
 
 # cIEF — Specific Hardware BOM (reference setup)
 
@@ -287,103 +130,26 @@ Reference open‑source‑friendly hardware setup for a benchtop cIEF system (si
 
 ---
 
-If you want, I can:
-- generate a CSV BOM (Digi‑Key/Mouser columns) for this list, or
-- propose exact vendor+part numbers for each item and assemble a purchasable BOM.
 
-
----------
-
-# cIEF — System Architecture (visual)
-
-Below is a compact visualisation of the system architecture showing major hardware and software blocks and their primary interactions.
-
-User / Host
-  ┌──────────────┐
-  │  GUI / CLI   │  ← user config, visualize, store results
-  └──────┬───────┘
-         │ USB / Ethernet / Wi‑Fi / Serial
-         ▼
-  ┌────────────────────┐
-  │ Host PC / Data Hub │  ← data processing, analysis, archive
-  └──────┬────┬────────┘
-         │    │
-   control│    │ raw data / commands
-         ▼    ▼
-  ┌────────────────────────────────────────────┐
-  │ Embedded Controller / MCU (real‑time core) │
-  │ - run sequences, PID loops, safety FSM     │
-  │ - ADC interfacing, timing, GPIO            │
-  └──────┬────┬────┬──────────┬──────────┬─────┘
-         │    │    │          │          │
-         │    │    │          │          │
-         │    │    │          │          │
-         │    │    │          │          │
-       LV│  Pump  Temp      Analog      HV enable / control
-   power │ drivers drivers   front‑end    (DAC / TTL / relay)
-         │    │    │          │          │
-         ▼    ▼    ▼          ▼          ▼
-  ┌────────┐ ┌────────┐ ┌────────────┐ ┌────────────┐
-  │ Pumps  │ │ Peltier│ │ Detector + │ │ HV module  │
-  │ /Valve │ │ driver │ │ optics     │ │ (0–kV, ILIM)│
-  └──┬─────┘ └──┬─────┘ └────┬───────┘ └────┬───────┘
-     │          │           │                │
-     │          │           │                │
-     │          │           │                │
-     │          │           │                │
-     ▼          ▼           ▼                ▼
-  ┌───────────────────────────────────────────────────────┐
-  │                      Capillary Assembly               │
-  │ - capillary tube, ferrules, mounts, detection window  │
-  │ - fluidic contact to reservoirs (anode / cathode)     │
-  └───────────────────────────────────────────────────────┘
-                              ▲
-                              │
-                   electrodes / buffer reservoirs
-                              │
-                              ▼
-                         Safety & Enclosure
-  ┌───────────────────────────────────────────────────────┐
-  │ - Interlocks, HV shielding, emergency stop, grounding │
-  │ - Service ports, test points                          │
-  └───────────────────────────────────────────────────────┘
-
-Data & signal flow summary:
-- Control commands: Host → MCU → pumps / temp / HV / injection.
-- Measurement path: Detector → analog front‑end (TIA/filters) → ADC → MCU → Host.
-- Safety path: Sensors / current monitors → MCU safety FSM → immediate HW cutoffs (relay / HV disable).
-- Power: LV rails power MCU, drivers, detectors; isolated HV powers electrodes.
-
-Legend (examples):
-- HV module: commercial 0–5 kV module with remote enable and current limit.
-- Detector & AFE: LED/laser → photodiode → TIA → ADC (16–24 bit).
-- Temp control: Peltier + thermistor/RTD → PID driver.
-- Pumps: micro‑syringe or peristaltic micro‑pump with driver.
-
-Notes:
-- Keep HV and analog front‑end physically separated (shielding, ground strategy).
-- Hardware safety layers: hardware interlock that cuts HV independent of MCU, plus MCU watchdog to enforce shutdown.
-- Use isolated communications (USB isolator, opto‑isolators) where HV proximity exists.
 
 
 -------
 
-// ...existing code...
 
 ## Fluidic flow visualization (hardware-focused)
 
 Simple ASCII diagram showing fluid reservoirs, injection path through the capillary, detection and waste:
 
 Reservoir side view (flow direction left → right)
-[Anode Reservoir] (HV+) ──┬── Electrode (Pt) ──┬──► Capillary Inlet ───────────────┬────────► Capillary Outlet ──┬── Electrode (Pt) ──┬── [Cathode Reservoir] (HV-)
-                          │                     │                              │                        │                     │
-                          │                     │                              │                        │                     │
-                    (buffer headspace)     [Injection valve/pump]           [Detection window]        [Waste valve]        (buffer)
+[Anode Reservoir] (HV+) ──┬── Electrode (Pt) ──┬──► Capillary Inlet ──────────┬───► Capillary Outlet ──┬── Electrode (Pt) ──┬── [Cathode Reservoir] (HV-)
+                          │                    │                              │                        │                    │
+                          │                    │                              │                        │                    │
+                    (buffer headspace)     [Injection valve/pump]           [Detection window]        [Waste valve]       (buffer)
                                                ▲                              │                        │
                                                │                              │                        │
-                                          [Sample reservoir]                   │                        │
+                                          [Sample reservoir]                  │                        │
                                                │                              │                        │
-                                            (syringe)                          ▼                        ▼
+                                            (syringe)                         ▼                        ▼
                                                                         [Optical detector]        [Waste collection]
 
 Annotations / components:
@@ -410,8 +176,4 @@ Control & monitoring points:
 - HV current monitor and interlock (hardware shutdown independent of MCU).  
 - Detector/AFE health and ADC readings.
 
-Safety note:
-This diagram is a hardware flow overview only. No chemical protocols or reagent formulations are given. High voltage, pressurised fluids and laboratory chemicals require trained personnel, appropriate PPE, and local safety/compliance measures.
-  
-// ...existing code...
 
